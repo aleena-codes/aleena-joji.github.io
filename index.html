@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aleena Joji — Data Analyst</title>
+<meta name="description" content="Aleena Joji — Data Analyst, Published Researcher, M.Sc. Computational Science. Portfolio of data analytics and ML projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A0C11;
+    --bg-panel:#12151D;
+    --line:#262B37;
+    --ink:#F3F1EA;
+    --ink-soft:#9BA3B4;
+
+    --blue:#5B8DEF;
+    --blue-soft:rgba(91,141,239,0.14);
+    --purple:#C084FC;
+    --purple-soft:rgba(192,132,252,0.14);
+    --pink:#F472B6;
+    --pink-soft:rgba(244,114,182,0.14);
+    --amber:#FBBF54;
+    --amber-soft:rgba(251,191,84,0.14);
+    --teal:#2DD4BF;
+    --teal-soft:rgba(45,212,191,0.14);
+    --green:#4ADE80;
+    --green-soft:rgba(74,222,128,0.14);
+
+    --max:960px;
+    --shadow: 0 10px 30px rgba(0,0,0,0.45);
+    --shadow-hover: 0 16px 44px rgba(0,0,0,0.6);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    background-image: linear-gradient(var(--line) 1px, transparent 1px);
+    background-size:100% 48px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+
+  a{color:inherit;}
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--blue);
+    outline-offset:3px;
+    border-radius:2px;
+  }
+
+  /* ---------- Sticky nav ---------- */
+  .topbar{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(10,12,17,0.85);
+    backdrop-filter:saturate(160%) blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-inner{
+    max-width:var(--max);
+    margin:0 auto;
+    padding:14px 24px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    letter-spacing:0.04em;
+    text-decoration:none;
+  }
+  .brand .mono-mark{
+    width:28px;height:28px;
+    border-radius:7px;
+    background:linear-gradient(135deg, var(--blue), var(--purple), var(--pink));
+    color:#0A0C11;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:700;font-size:12px;
+    font-family:'IBM Plex Mono',monospace;
+  }
+  .nav-links{
+    display:flex;
+    gap:22px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;
+    color:var(--ink-soft);
+  }
+  .nav-links a{text-decoration:none;}
+  .nav-links a:hover{color:var(--blue);}
+  .btn-primary-sm{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;
+    background:linear-gradient(135deg, var(--blue), var(--purple));
+    color:#0A0C11 !important;
+    font-weight:600;
+    padding:9px 16px;
+    border-radius:5px;
+    text-decoration:none;
+    white-space:nowrap;
+    transition:filter .15s ease, transform .15s ease;
+  }
+  .btn-primary-sm:hover{filter:brightness(1.12); transform:translateY(-1px);}
+
+  @media (max-width:640px){ .nav-links{display:none;} }
+
+  .sheet{
+    max-width:var(--max);
+    margin:0 auto;
+    background:var(--bg);
+    border-left:1px solid var(--line);
+    border-right:1px solid var(--line);
+    min-height:100vh;
+  }
+
+  .colhead{
+    display:grid;
+    grid-template-columns:44px 1fr;
+    border-bottom:1px solid var(--line);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.08em;
+    color:var(--ink-soft);
+    background:var(--bg-panel);
+  }
+  .colhead > div{padding:6px 10px; border-right:1px solid var(--line);}
+  .colhead > div:last-child{border-right:none;}
+
+  .row{
+    display:grid;
+    grid-template-columns:44px 1fr;
+    border-bottom:1px solid var(--line);
+    opacity:0;
+    animation:rise .6s ease forwards;
+  }
+  .row:nth-child(2){animation-delay:.02s;}
+  .row:nth-child(3){animation-delay:.08s;}
+  .row:nth-child(4){animation-delay:.14s;}
+  .row:nth-child(5){animation-delay:.20s;}
+  .row:nth-child(6){animation-delay:.26s;}
+  .row:nth-child(7){animation-delay:.32s;}
+  .row:nth-child(8){animation-delay:.38s;}
+  @keyframes rise{
+    from{opacity:0; transform:translateY(10px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  .rownum{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    color:var(--ink-soft);
+    padding:20px 8px 20px 10px;
+    border-right:1px solid var(--line);
+    background:var(--bg-panel);
+    text-align:right;
+  }
+  .cell{padding:32px 24px; min-width:0;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:
+      radial-gradient(620px 260px at 88% -8%, rgba(91,141,239,0.20), transparent 60%),
+      radial-gradient(520px 240px at 8% 10%, rgba(244,114,182,0.14), transparent 55%),
+      radial-gradient(480px 220px at 60% 40%, rgba(45,212,191,0.10), transparent 60%),
+      var(--bg);
+  }
+  .hero .cell{padding:48px 24px 36px; display:grid; grid-template-columns:auto 1fr; gap:26px; align-items:start;}
+  .avatar{
+    width:76px;height:76px;
+    border-radius:16px;
+    background:linear-gradient(150deg, var(--blue), var(--purple) 55%, var(--pink));
+    color:#0A0C11;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Fraunces',serif;
+    font-weight:700;
+    font-size:1.7rem;
+    box-shadow:0 10px 30px rgba(192,132,252,0.35);
+    flex-shrink:0;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.1em;
+    color:var(--blue);
+    text-transform:uppercase;
+    margin:0 0 12px;
+  }
+  h1{
+    font-family:'Fraunces',serif;
+    font-optical-sizing:auto;
+    font-weight:700;
+    font-size:clamp(2.2rem, 6vw, 3.5rem);
+    line-height:1.02;
+    margin:0 0 10px;
+    letter-spacing:-0.01em;
+    background:linear-gradient(100deg, var(--ink) 40%, var(--blue) 75%, var(--purple));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .role-line{
+    font-size:clamp(1rem, 2.2vw, 1.2rem);
+    color:var(--ink-soft);
+    margin:0 0 22px;
+    font-weight:500;
+  }
+  .role-line .sep{color:var(--line); margin:0 8px; font-weight:400;}
+
+  .status-row{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:26px;}
+  .chip{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    padding:6px 12px;
+    border-radius:20px;
+    border:1px solid var(--line);
+    background:var(--bg-panel);
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+  }
+  .chip.verified{background:var(--green-soft); border-color:rgba(74,222,128,0.35); color:var(--green);}
+  .chip.verified::before{content:"●"; font-size:8px; color:var(--green);}
+  .chip.amber{background:var(--amber-soft); border-color:rgba(251,191,84,0.35); color:var(--amber);}
+  .chip.teal{background:var(--teal-soft); border-color:rgba(45,212,191,0.35); color:var(--teal);}
+
+  .cta-row{display:flex; flex-wrap:wrap; gap:12px;}
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13.5px;
+    padding:12px 20px;
+    border-radius:8px;
+    text-decoration:none;
+    transition:transform .15s ease, box-shadow .15s ease, filter .15s ease;
+    border:1px solid transparent;
+  }
+  .btn svg{width:16px;height:16px; flex-shrink:0;}
+  .btn-primary{background:linear-gradient(135deg, var(--blue), var(--purple)); color:#0A0C11; font-weight:600;}
+  .btn-primary:hover{filter:brightness(1.1); transform:translateY(-2px); box-shadow:0 12px 30px rgba(91,141,239,0.35);}
+  .btn-outline{background:var(--bg-panel); color:var(--ink); border-color:var(--line);}
+  .btn-outline:hover{border-color:var(--purple); color:var(--purple); transform:translateY(-2px); box-shadow:var(--shadow-hover);}
+
+  /* ---------- Stat strip ---------- */
+  .stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    border-top:1px solid var(--line);
+    margin-top:6px;
+  }
+  .stat{padding:18px 20px; border-right:1px solid var(--line); text-align:left;}
+  .stat:last-child{border-right:none;}
+  .stat .num{
+    font-family:'Fraunces',serif;
+    font-weight:700;
+    font-size:1.6rem;
+    display:block;
+  }
+  .stat:nth-child(1) .num{color:var(--blue);}
+  .stat:nth-child(2) .num{color:var(--purple);}
+  .stat:nth-child(3) .num{color:var(--amber);}
+  .stat:nth-child(4) .num{color:var(--teal);}
+  .stat .label{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px;
+    letter-spacing:0.05em;
+    color:var(--ink-soft);
+    text-transform:uppercase;
+  }
+  @media (max-width:640px){
+    .stats{grid-template-columns:repeat(2,1fr);}
+    .stat:nth-child(2){border-right:none;}
+  }
+
+  /* ---------- Section labels ---------- */
+  .section-label{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.12em;
+    color:var(--blue);
+    text-transform:uppercase;
+    margin:0 0 18px;
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  .section-label .ref{color:var(--ink-soft); font-size:11px;}
+
+  .lede{font-size:1.05rem; max-width:62ch; color:var(--ink);}
+  .lede strong{font-weight:600; color:var(--blue);}
+
+  /* ---------- Research ---------- */
+  .paper-card{
+    border:1px solid var(--line);
+    border-left:3px solid var(--purple);
+    background:var(--bg-panel);
+    border-radius:8px;
+    padding:22px 24px;
+    margin-top:18px;
+    box-shadow:var(--shadow);
+    transition:box-shadow .2s ease, transform .2s ease, border-color .2s ease;
+  }
+  .paper-card:hover{box-shadow:var(--shadow-hover); transform:translateY(-2px); border-color:var(--purple);}
+  .paper-card .paper-title{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    font-size:1.15rem;
+    margin:0 0 8px;
+    line-height:1.3;
+  }
+  .paper-meta{font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:var(--ink-soft); margin:0 0 12px;}
+  .paper-card p{margin:0 0 12px; color:var(--ink-soft); font-size:0.96rem;}
+  .paper-card a.link-out{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    color:var(--purple);
+    text-decoration:none;
+    border-bottom:1px solid currentColor;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+  }
+
+  /* ---------- Projects ---------- */
+  .projects{display:grid; gap:16px;}
+  .project{
+    border:1px solid var(--line);
+    background:var(--bg-panel);
+    border-radius:8px;
+    padding:22px;
+    display:grid;
+    grid-template-columns:auto 1fr;
+    gap:18px;
+    box-shadow:var(--shadow);
+    transition:box-shadow .2s ease, transform .2s ease, border-color .2s ease;
+  }
+  .project:hover{box-shadow:var(--shadow-hover); transform:translateY(-3px);}
+  .project:nth-child(1){border-left:3px solid var(--blue);}
+  .project:nth-child(2){border-left:3px solid var(--purple);}
+  .project:nth-child(3){border-left:3px solid var(--pink);}
+  .project:nth-child(4){border-left:3px solid var(--teal);}
+  .project .pref{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    color:#0A0C11;
+    padding:3px 7px;
+    border-radius:4px;
+    height:fit-content;
+    white-space:nowrap;
+    font-weight:600;
+  }
+  .project:nth-child(1) .pref{background:var(--blue);}
+  .project:nth-child(2) .pref{background:var(--purple);}
+  .project:nth-child(3) .pref{background:var(--pink);}
+  .project:nth-child(4) .pref{background:var(--teal);}
+  .project h3{font-family:'Fraunces',serif; font-weight:600; font-size:1.12rem; margin:0 0 6px;}
+  .project p{margin:0 0 10px; color:var(--ink-soft); font-size:0.95rem;}
+  .stack{display:flex; flex-wrap:wrap; gap:6px;}
+  .stack span{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    background:rgba(255,255,255,0.06);
+    color:var(--ink-soft);
+    padding:3px 8px;
+    border-radius:20px;
+    border:1px solid var(--line);
+  }
+
+  /* ---------- Certifications ---------- */
+  .cert-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
+    gap:10px;
+  }
+  .cert{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    border:1px solid var(--line);
+    background:var(--bg-panel);
+    border-radius:7px;
+    padding:12px 14px;
+    transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+  }
+  .cert:hover{transform:translateY(-2px); box-shadow:var(--shadow);}
+  .cert:nth-child(5n+1):hover{border-color:var(--blue);}
+  .cert:nth-child(5n+2):hover{border-color:var(--purple);}
+  .cert:nth-child(5n+3):hover{border-color:var(--pink);}
+  .cert:nth-child(5n+4):hover{border-color:var(--amber);}
+  .cert:nth-child(5n+5):hover{border-color:var(--teal);}
+  .cert .tick{
+    width:18px;height:18px;
+    border-radius:50%;
+    flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;
+    font-size:11px;
+    margin-top:1px;
+    font-weight:700;
+  }
+  .cert:nth-child(5n+1) .tick{background:var(--blue-soft); color:var(--blue);}
+  .cert:nth-child(5n+2) .tick{background:var(--purple-soft); color:var(--purple);}
+  .cert:nth-child(5n+3) .tick{background:var(--pink-soft); color:var(--pink);}
+  .cert:nth-child(5n+4) .tick{background:var(--amber-soft); color:var(--amber);}
+  .cert:nth-child(5n+5) .tick{background:var(--teal-soft); color:var(--teal);}
+  .cert .cname{font-size:0.86rem; font-weight:600; line-height:1.3;}
+  .cert .cissuer{font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--ink-soft); margin-top:2px;}
+
+  /* ---------- Skills ---------- */
+  .skill-groups{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:22px;
+  }
+  .skill-group h4{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin:0 0 10px;
+    padding-bottom:8px;
+    border-bottom:2px solid var(--line);
+  }
+  .skill-group:nth-child(1) h4{border-bottom-color:var(--blue);}
+  .skill-group:nth-child(2) h4{border-bottom-color:var(--purple);}
+  .skill-group:nth-child(3) h4{border-bottom-color:var(--pink);}
+  .skill-group:nth-child(4) h4{border-bottom-color:var(--teal);}
+  .skill-group ul{list-style:none; margin:0; padding:0; font-size:0.92rem; color:var(--ink);}
+  .skill-group li{padding:4px 0;}
+
+  /* ---------- Contact / footer row ---------- */
+  .contact-row{
+    background:linear-gradient(120deg, #1A2550 0%, #3A2160 55%, #5A1E4A 100%);
+    color:#fff;
+    border-bottom:none;
+  }
+  .contact-row .rownum{background:var(--bg-panel);}
+  .contact-row .cell{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    align-items:center;
+    gap:24px;
+  }
+  .contact-row .section-label{color:#D9C9F5;}
+  .contact-row .section-label .ref{color:#B9A6DC;}
+  .contact-cta h2{
+    font-family:'Fraunces',serif;
+    font-weight:700;
+    font-size:clamp(1.6rem, 4vw, 2.1rem);
+    margin:6px 0 8px;
+    color:#fff;
+  }
+  .contact-cta p{margin:0; color:#E2D8F2; max-width:40ch;}
+  .contact-buttons{display:flex; flex-direction:column; gap:10px; min-width:220px;}
+  .btn-white{
+    display:inline-flex; align-items:center; gap:9px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13.5px;
+    font-weight:600;
+    padding:12px 18px;
+    border-radius:8px;
+    background:#fff;
+    color:#3A2160 !important;
+    text-decoration:none;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-white:hover{transform:translateY(-2px); box-shadow:0 10px 26px rgba(0,0,0,0.4);}
+  .btn-ghost{
+    display:inline-flex; align-items:center; gap:9px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13.5px;
+    padding:12px 18px;
+    border-radius:8px;
+    border:1px solid rgba(255,255,255,0.35);
+    color:#fff !important;
+    text-decoration:none;
+    transition:transform .15s ease, border-color .15s ease, background .15s ease;
+  }
+  .btn-ghost:hover{transform:translateY(-2px); border-color:#fff; background:rgba(255,255,255,0.08);}
+  .btn svg, .btn-white svg, .btn-ghost svg{width:16px;height:16px;flex-shrink:0;}
+
+  footer{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    color:var(--ink-soft);
+    text-align:center;
+    padding:20px 24px 40px;
+  }
+
+  @media (max-width:640px){
+    .colhead{display:none;}
+    .rownum{padding:16px 6px 16px 8px;}
+    .cell{padding:24px 18px;}
+    .hero .cell{grid-template-columns:1fr; gap:16px;}
+    .project{grid-template-columns:1fr; gap:8px;}
+    .project .pref{width:fit-content;}
+    .contact-row .cell{flex-direction:column; align-items:flex-start;}
+    .contact-buttons{width:100%;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top">
+      <span class="mono-mark">AJ</span>
+      Aleena Joji
+    </a>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn-primary-sm" href="mailto:aleenajoji1101@gmail.com">Email me →</a>
+  </div>
+</div>
+
+<div class="sheet" id="top">
+
+  <div class="colhead">
+    <div>#</div>
+    <div>ALEENA JOJI — PORTFOLIO.SHEET</div>
+  </div>
+
+  <!-- Row 1: Hero -->
+  <div class="row hero">
+    <div class="rownum">1</div>
+    <div class="cell">
+      <div class="avatar" aria-hidden="true">AJ</div>
+      <div>
+        <p class="eyebrow">B4 · profile</p>
+        <h1>Aleena Joji</h1>
+        <p class="role-line">Data Analyst<span class="sep">·</span>Published Researcher<span class="sep">·</span>M.Sc. Computational Science</p>
+
+        <div class="status-row">
+          <span class="chip verified">Open to relocation</span>
+          <span class="chip amber">Kochi, Kerala, India</span>
+          <span class="chip teal">EF SET C2 English</span>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="mailto:aleenajoji1101@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l8 7 8-7M4 6v12h16V6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Email me
+          </a>
+          <a class="btn btn-outline" href="https://linkedin.com/in/aleenajoji-data" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V23h-4V8zm7.5 0h3.8v2.05h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V23h-4v-6.9c0-1.65-.03-3.77-2.3-3.77-2.3 0-2.65 1.8-2.65 3.65V23h-4V8z"/></svg>
+            LinkedIn
+          </a>
+          <a class="btn btn-outline" href="https://github.com/aleena-joji" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5 3.3 9.3 7.9 10.8.6.1.8-.3.8-.6v-2.1c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12c0-6.3-5.2-11.5-11.5-11.5z"/></svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><span class="num">4</span><span class="label">MIS reports · daily</span></div>
+      <div class="stat"><span class="num">4</span><span class="label">ML / analytics projects</span></div>
+      <div class="stat"><span class="num">10</span><span class="label">Certifications</span></div>
+      <div class="stat"><span class="num">1</span><span class="label">Published paper</span></div>
+    </div>
+  </div>
+
+  <!-- Row 2: About -->
+  <div class="row" id="about">
+    <div class="rownum">2</div>
+    <div class="cell">
+      <p class="section-label">About <span class="ref">C7:C12</span></p>
+      <p class="lede">
+        I work at the intersection of <strong>production MIS reporting</strong> and <strong>applied data analytics</strong> — currently running daily call-quality and MIS operations across multiple regional branches in a BFSI/collections environment, while building Python and Power BI–driven analysis on the side. I hold an M.Sc. in Computational Science and co-authored a peer-reviewed paper on deep learning for image captioning. I'm looking for Data Analyst / BI Analyst roles where careful reporting and genuine curiosity about the numbers both matter.
+      </p>
+    </div>
+  </div>
+
+  <!-- Row 3: Research -->
+  <div class="row">
+    <div class="rownum">3</div>
+    <div class="cell">
+      <p class="section-label">Research <span class="ref">D14</span></p>
+      <div class="paper-card">
+        <p class="paper-title">Decoding Images into Words: A Comprehensive Study of Deep Learning in Image Captioning</p>
+        <p class="paper-meta">Joji, A., Maria, R. &amp; Krishnan, S. (2025) · Published on SSRN, January 2025 · Abstract ID 5068254</p>
+        <p>A survey of deep learning approaches to image captioning — CNNs, RNNs, Transformers, and attention mechanisms — with applications spanning automated content generation, information retrieval, and accessibility technology. Co-authored with Rose Maria and Dr. Smitha Krishnan, St. Berchmans College, Changanacherry.</p>
+        <a class="link-out" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5068054" target="_blank" rel="noopener">View on SSRN ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Row 4: Projects -->
+  <div class="row" id="projects">
+    <div class="rownum">4</div>
+    <div class="cell">
+      <p class="section-label">Projects <span class="ref">A18:A34</span></p>
+      <div class="projects">
+
+        <div class="project">
+          <span class="pref">P.01</span>
+          <div>
+            <h3>Customer Churn Prediction with SHAP Explainability</h3>
+            <p>A production-style churn app with single-customer prediction sliders, SHAP waterfall explanations, batch CSV scoring with risk tiers, and per-prediction retention recommendations.</p>
+            <div class="stack"><span>Python</span><span>XGBoost</span><span>SHAP</span><span>Flask</span></div>
+          </div>
+        </div>
+
+        <div class="project">
+          <span class="pref">P.02</span>
+          <div>
+            <h3>Marketing Analytics Intelligence Platform (RFM Segmentation)</h3>
+            <p>A full-stack platform combining RFM customer segmentation — Champions, Loyal, At Risk, Lost — with a live KPI dashboard sourced from real GA4 and Search Console data, plus a CSV-upload mode for instant analysis.</p>
+            <div class="stack"><span>Python</span><span>Flask</span><span>Pandas</span><span>GA4</span></div>
+          </div>
+        </div>
+
+        <div class="project">
+          <span class="pref">P.03</span>
+          <div>
+            <h3>Brand Sentiment &amp; Competitor Intelligence Tool</h3>
+            <p>An NLP brand-health tool with sentiment scoring, negation handling, topic extraction, a 0–100 brand score, and side-by-side competitor benchmarking across three brands.</p>
+            <div class="stack"><span>Python</span><span>NLTK</span><span>VADER</span><span>Flask</span></div>
+          </div>
+        </div>
+
+        <div class="project">
+          <span class="pref">P.04</span>
+          <div>
+            <h3>RAG Document Q&amp;A Chatbot</h3>
+            <p>A full retrieval-augmented generation pipeline — PDF ingestion, chunking, vector embedding, semantic retrieval, and grounded LLM answers with source citation — deployed on Streamlit Cloud.</p>
+            <div class="stack"><span>LangChain</span><span>Gemini API</span><span>ChromaDB</span><span>Streamlit</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Row 5: Certifications -->
+  <div class="row" id="certifications">
+    <div class="rownum">5</div>
+    <div class="cell">
+      <p class="section-label">Certifications <span class="ref">F1:F10</span></p>
+      <div class="cert-grid">
+        <div class="cert"><span class="tick">✓</span><div><div class="cname">Power BI Data Analyst (PL-300)</div><div class="cissuer">Microsoft · in progress</div></div></div>
+        <div class="cert"><span class="tick">✓</span><div><div class="cname">Google Analytics Certification</div><div class="cissuer">Google Skillshop</div></div></div>
+        <div class="cert"><span class="tick">✓</span><div><div class="cname">Google Cybersecurity (8-course)</div><div class="cissuer">Google / Coursera</div></div></div>
+        <div class="cert"><span class="tick">✓</span><div><div class="cname">Advanced GDPR</div><div class="cissuer">Cloud Assess Academy</div></div></div>
+        <div class="cert"><span class="tick">✓</span><div><div class="cname">Generative AI Fundamentals</div><div class="cissuer">Databricks</div></div></div>
+        <div class="cert"><span class="tick">✓</span><div><div class="cname">SQL (Basic)</div><div class="cissuer">HackerRank</div></div></div>
+        <div class="cert"><span class="tick">✓</span><div><div class="cname">EF SET English — C2 Proficient</div><div class="cissuer">EF SET · 72/100</div></div></div>
+        <div class="cert"><span class="tick">✓</span><div><div class="cname">Scrum Fundamentals Certified</div><div class="cissuer">SCRUMstudy</div></div></div>
+        <div class="cert"><span class="tick">✓</span><div><div class="cname">Data Analyst</div><div class="cissuer">One Roadmap</div></div></div>
+        <div class="cert"><span class="tick">✓</span><div><div class="cname">Foundations: Data, Data, Everywhere</div><div class="cissuer">Google / Coursera</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Row 6: Skills -->
+  <div class="row">
+    <div class="rownum">6</div>
+    <div class="cell">
+      <p class="section-label">Skills <span class="ref">E40:H44</span></p>
+      <div class="skill-groups">
+        <div class="skill-group">
+          <h4>Data &amp; BI</h4>
+          <ul><li>Power BI &amp; DAX</li><li>Advanced Excel, Power Query</li><li>Tableau</li><li>Pandas · NumPy</li></ul>
+        </div>
+        <div class="skill-group">
+          <h4>Programming</h4>
+          <ul><li>Python</li><li>SQL</li><li>JavaScript</li></ul>
+        </div>
+        <div class="skill-group">
+          <h4>ML / AI</h4>
+          <ul><li>Scikit-learn · XGBoost</li><li>TensorFlow · Keras</li><li>LangChain · RAG</li></ul>
+        </div>
+        <div class="skill-group">
+          <h4>MIS &amp; QA</h4>
+          <ul><li>MIS reporting &amp; automation</li><li>Call quality scorecards</li><li>Allocation &amp; skip-tracing review</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Row 7: Contact -->
+  <div class="row contact-row" id="contact">
+    <div class="rownum">7</div>
+    <div class="cell">
+      <div class="contact-cta">
+        <p class="section-label">Contact <span class="ref">G50</span></p>
+        <h2>Let's talk data.</h2>
+        <p>Open to Data Analyst, BI Analyst, and MIS Analyst roles across the UAE, Gulf, and Germany/EU.</p>
+      </div>
+      <div class="contact-buttons">
+        <a class="btn-white" href="mailto:aleenajoji1101@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l8 7 8-7M4 6v12h16V6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          aleenajoji1101@gmail.com
+        </a>
+        <a class="btn-ghost" href="https://linkedin.com/in/aleenajoji-data" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V23h-4V8zm7.5 0h3.8v2.05h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V23h-4v-6.9c0-1.65-.03-3.77-2.3-3.77-2.3 0-2.65 1.8-2.65 3.65V23h-4V8z"/></svg>
+          Connect on LinkedIn
+        </a>
+        <a class="btn-ghost" href="https://github.com/aleena-joji" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5 3.3 9.3 7.9 10.8.6.1.8-.3.8-.6v-2.1c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12c0-6.3-5.2-11.5-11.5-11.5z"/></svg>
+          View GitHub
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <footer>Aleena Joji · Updated 2026</footer>
+
+</div>
+
+</body>
+</html>
